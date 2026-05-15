@@ -103,7 +103,9 @@ cv::Mat DepthAnything::predict(cv::Mat &image) {
 #if NV_TENSORRT_MAJOR < 10
   context->enqueueV2(buffer, stream, nullptr);
 #else
-  context->executeV2(buffer);
+  context->setTensorAddress(engine->getIOTensorName(0), buffer[0]);
+  context->setTensorAddress(engine->getIOTensorName(1), buffer[1]);
+  context->enqueueV3(stream);
 #endif
 
   cudaStreamSynchronize(stream);

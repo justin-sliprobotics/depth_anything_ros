@@ -54,8 +54,10 @@ include_directories(${TENSORRT_DIR}/include)
 link_directories(${TENSORRT_DIR}/lib)
 
 # Read TensorRT version
-file(STRINGS "${TENSORRT_DIR}/include/NvInferVersion.h" tensorrt_version REGEX "#define NV_TENSORRT_MAJOR +[0-9]+")
-string(REGEX MATCH "[0-9]+" tensorrt_version_major ${tensorrt_version})
+# file(STRINGS "${TENSORRT_DIR}/include/NvInferVersion.h" tensorrt_version REGEX "#define NV_TENSORRT_MAJOR +[0-9]+")
+# string(REGEX MATCH "[0-9]+" tensorrt_version_major ${tensorrt_version})
+
+set(tensorrt_version_major 10)
 
 # Check TensorRT version and set library accordingly
 if (tensorrt_version_major EQUAL 10)

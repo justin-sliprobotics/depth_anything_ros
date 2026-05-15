@@ -29,7 +29,7 @@ std::string frame_id;
 
 void imageCallback(const sensor_msgs::ImageConstPtr &msg) {
   try {
-    image = cv_bridge::toCvShare(msg, "bgr8")->image;
+    image = cv_bridge::toCvCopy(msg, "bgr8")->image;
     frame_id = msg->header.frame_id;
   } catch (cv_bridge::Exception &e) {
     ROS_ERROR("cv_bridge exception: %s", e.what());
